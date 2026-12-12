@@ -230,7 +230,7 @@ body.entered #card{opacity:1;scale:1}
 <script id="cfg" type="application/json">
 {
   "showAdminButton": true,
-  "adminHash": "b39442179f138e526a6c49fc16fe3a915a4a7811f00d0c983d1c09b5ee0da316",
+  "adminHash": "1cb6419c030162393447f54656c74c6337313391d5a09608dc69abdaa3bea79e",
   "displayName": "veer",
   "avatar": "",
   "banner": "",
@@ -705,14 +705,14 @@ function publishEl(){
     <button class="btn" data-a="import" type="button">Import config</button>
     <button class="btn" data-a="reset" type="button">Reset to defaults</button>
     <p class="hint" style="margin-top:18px">Change passcode. It takes effect on the live site after you export and upload.</p>
-    <div class="fld"><input type="password" id="newPass" placeholder="New passcode (8+ characters)" style="margin-bottom:6px"><input type="password" id="newPass2" placeholder="Type it again"></div>
+    <div class="fld"><input type="password" id="newPass" placeholder="New passcode" style="margin-bottom:6px"><input type="password" id="newPass2" placeholder="Type it again"></div>
     <button class="btn" data-a="pass" type="button">Set new passcode</button>
     <label class="tog" style="margin-top:14px"><span>Show the lock button on the page</span><input type="checkbox" id="showAdm" ${C.showAdminButton ? 'checked' : ''}></label>
     <button class="btn" data-a="lockout" type="button">Lock admin panel</button>`;
   w.querySelector('[data-a=save]').onclick = save;
   w.querySelector('[data-a=pass]').onclick = () => {
     const a = w.querySelector('#newPass').value, b = w.querySelector('#newPass2').value;
-    if(a.length < 8) return toast('Use at least 8 characters');
+    if(a.length < 4) return toast('Use at least 4 characters');
     if(a !== b) return toast('The two passcodes don\'t match');
     C.adminHash = hashCode(a); w.querySelector('#newPass').value = w.querySelector('#newPass2').value = '';
     toast('New passcode set — export and upload to apply');
